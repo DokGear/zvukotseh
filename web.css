@@ -1,0 +1,46 @@
+/* Лише для версії на iPhone. Годинник і заряд лежать поверх сторінки, тож зверху тримаємо під ними смугу;
+   --kb – висота клавіатури, її ставить web.js. */
+:root{--top:env(safe-area-inset-top,0px);--kb:0px;--gut:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+html{background:var(--floor);scroll-padding-top:calc(64px + var(--top))}
+main,.tabs,.mini,.livebar,.shade,.plot,.note{touch-action:pan-x pan-y}          /* сторінку двома пальцями не розтягнути */
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--floor);z-index:9}
+button,label.btn,.tabs,.plot{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.note{padding-top:calc(var(--top) + 10px)}
+.jump{top:var(--top)}
+.tabs{padding-inline:max(6px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-right,0px))}
+.shade{padding-bottom:var(--kb)}
+.sheet{max-height:calc(100dvh - var(--kb) - var(--top) - 8px)}
+.typing .sheet footer{padding-bottom:12px}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:start}
+input::-webkit-date-and-time-value{text-align:start;min-height:1.35em}
+input[type=search]{-webkit-appearance:none;appearance:none}
+.unseen{position:fixed;inset:auto auto 0 0;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* план сцени */
+.plot{bottom:var(--kb);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+.typing .plot .pt{display:none}
+@media(min-width:540px) and (min-aspect-ratio:5/4){
+.fit{top:calc(60px + var(--top));right:calc(332px + env(safe-area-inset-right,0px))}
+.pt,.pv{box-shadow:env(safe-area-inset-right,0px) 0 0 var(--well)}
+.props,.props.hi{inset-inline-end:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}
+
+/* фото й партитури: збільшення двома пальцями */
+.view .pg{touch-action:manipulation}
+.view .free :is(img,canvas){width:calc(var(--z)*100%);max-width:none}
+
+/* перший запуск */
+.hello{max-width:520px;margin:0 auto;padding:calc(var(--top) + 9vh) var(--gut) calc(32px + env(safe-area-inset-bottom,0px));display:grid;gap:20px;justify-items:start}
+.hello .logo{display:block;width:96px;height:96px;margin:-18px 0 -20px -4px}
+.hello .link{margin-inline-start:-8px}
+.hello p,.hello li{font-size:17px}
+.hello form{display:grid;gap:16px;width:100%}
+.hello #code{font:800 34px/1.1 var(--cond);letter-spacing:.04em;padding:10px 14px}
+.hello .st:empty{display:none}
+.hello .st{font-weight:600}
+.hello .alt{display:grid;gap:12px;width:100%;border-top:1px solid var(--edge);padding-top:20px}
+.how{display:grid;gap:16px;counter-reset:how}
+.how li{counter-increment:how;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.how li::before{content:counter(how);display:grid;place-items:center;height:34px;background:var(--tape);color:var(--tape-ink);font:800 22px/1 var(--cond)}
+.how span{padding-top:4px}
+.how svg{width:22px;height:22px;vertical-align:-5px}
